@@ -4,24 +4,26 @@
  * @return {number[]}
  */
 var maxSlidingWindow = function(nums, k) {
+
+  let answer = []
   let dq = []
-  let result = []
-  let head = 0
 
   for(let right = 0;right<nums.length;right++){
 
-    if(head < dq.length && dq[head] <= right - k) head++
+    if(dq.length > 0 && dq[0] <= right - k){
+        dq.shift()
+    }
 
-    while(head < dq.length && nums[dq[dq.length -1]] <= nums[right]){
+    while(dq.length > 0 && nums[dq[dq.length - 1]] <= nums[right]){
         dq.pop()
     }
 
     dq.push(right)
 
-    if(right >= k -1){
-        result.push(nums[dq[head]])
+    if(right >= k-1){
+        answer.push(nums[dq[0]])
     }
-  }
+  }  
 
-  return result
+  return answer
 };
