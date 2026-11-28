@@ -3,42 +3,23 @@
  * @return {number[]}
  */
 var productExceptSelf = function(nums) {
-    let prefix =[]
-    let suffix = []
-    let prefixSum = 1
-    let suffixSum = 1
-    let answer = []
-  
-    for(let i = 0;i<nums.length;i++){
+  let left = new Array(nums.length)
+  let right = new  Array(nums.length)
+  let answer = new Array(nums.length)
 
-         prefixSum *= nums[i]
-        prefix.push(prefixSum)
-    }
+  left[0] = 1
+  for(let i = 1;i<nums.length;i++){
+    left[i] = left[i - 1] * nums[i - 1]
+  }
 
-    for(let i = nums.length -1;i >= 0;i--){
+  right[nums.length -1] = 1
+  for(let i = nums.length - 2; i >= 0;i--){
+    right[i] = right[i + 1] * nums[i + 1]
+  }
 
-        suffixSum *= nums[i]
-        suffix[i] = suffixSum
-    }
+  for(let i = 0;i <nums.length;i++){
+    answer[i] = left[i] * right[i]
+  }
 
-    for(let i = 0;i<nums.length;i++){
-        let left = 0
-        let right = 0
-
-        if(i === 0){
-            left = 1
-            right = suffix[i+1]
-        }else if(i === nums.length -1){
-            left = prefix[i-1]
-            right = 1
-        }else {
-            left = prefix[i-1]
-            right = suffix[i+1]
-        }
-
-        let total = left * right
-        answer.push(total)
-    }
-
-    return answer
+  return answer
 };
